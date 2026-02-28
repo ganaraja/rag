@@ -1,0 +1,32 @@
+[project]
+name = "text-embeddings"
+version = "0.1.0"
+description = "text_embeddings"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.8.1",
+    "datasets==3.6.0",
+    "fastembed>=0.7.1",
+    "qdrant-client[fastembed]>=1.14.3",
+    "sentence-transformers==4.1.0",
+    "svlearn-bootcamp>=0.1.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# If you also build sdists and want data included:
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    # ... other includes like README, pyproject.toml, etc.
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/text_embeddings"]
